@@ -37,7 +37,18 @@ let computerScore = 0;
 //display string for winner such as "You lose! Paper beats Rock"
 // having humanScore and computerScore increment based on round winner
 
-function playRound(humanChoice, computerChoice) {
+
+
+let humanChoice = getHumanChoice ();
+let computerChoice = getComputerChoice ()
+
+
+//Code for entire game 
+// function playGame to call playGround 5 times
+// declare winner at the end of each round
+
+function playGame () {
+  function playRound(humanChoice, computerChoice) {
   if (humanChoice === computerChoice) {
     console.log ("Tie, no one wins") 
   } else if (humanChoice === "rock" && computerChoice === "scissors") {
@@ -61,16 +72,20 @@ function playRound(humanChoice, computerChoice) {
   }
 }
 
-let humanChoice = getHumanChoice ();
-let computerChoice = getComputerChoice ()
-playRound(humanChoice, computerChoice);
+playRound(getHumanChoice(),getComputerChoice());
+playRound(getHumanChoice(),getComputerChoice());
+playRound(getHumanChoice(),getComputerChoice());
+playRound(getHumanChoice(),getComputerChoice());
+playRound(getHumanChoice(),getComputerChoice());
 
-console.log("You chose:", humanChoice);
-console.log("Computer chose:", computerChoice);
-console.log("Scores => Human:", humanScore, "Computer:", computerScore);
+if (humanScore > computerScore) {
+  console.log ("You Win")
+} else if (humanScore < computerScore) {
+  console.log ("You Lose")
+} else if (humanScore === computerScore) {
+  console.log ("Tie") 
+}
+}
 
 
-
-//Code for entire game 
-// function playGame to call playGround 5 times
-// declare w winner at the end of each round
+playGame()
