@@ -13,16 +13,6 @@ function getComputerChoice (computerChoice) {
     }  
 }
 
-//Human choice
-// function getHumanChoice to return user input
-// prompt to user input, assume user always input a valid choice, ignore re-prompting
-// have this case insensitive to accept all variation of rock paper scissors
-
-
-function getHumanChoice () {
-   let userChoice = prompt("Rock, paper or scissors?").toLowerCase()
-    return userChoice
-}
 
 // Track score
 // global variable humanScore and computerScore for track each score
@@ -32,60 +22,71 @@ let humanScore = 0;
 let computerScore = 0;
 
 
-//Play a single round
-// function playRound with 2 parameter humanChoice and computerChoice to check win or lose
-//display string for winner such as "You lose! Paper beats Rock"
-// having humanScore and computerScore increment based on round winner
+//3 button, with event listener to each button calling playRound with correct playerSelection 
+const buttons = document.querySelectorAll ("button");
 
+buttons.forEach ((btn) => {
 
+btn.addEventListener ("click", (e) => {
+  let humanChoice
 
-let humanChoice = getHumanChoice ();
-let computerChoice = getComputerChoice ()
+  switch (e.target.className) {
+    case "rock":
+        humanChoice = "rock";
+        break;
+    case "paper":
+        humanChoice = "paper";
+        break;
+    case "scissors":
+        humanChoice = "scissors";
+        break;    
+  
+}
+  let computerChoice = getComputerChoice();
+  playRound(humanChoice, computerChoice)
+})
+})
 
 
 //Code for entire game 
-// function playGame to call playGround 5 times
-// declare winner at the end of each round
+// declare each round's score and a winner after 5 round
+  
+function playRound(humanChoice, computerChoice) {
+  let roundResult ="";
 
-function playGame () {
-  function playRound(humanChoice, computerChoice) {
   if (humanChoice === computerChoice) {
-    console.log ("Tie, no one wins") 
-  } else if (humanChoice === "rock" && computerChoice === "scissors") {
-     humanScore++;
-    console.log("You win. Rock beats scissors.")
-  } else if (humanChoice === "paper" && computerChoice === "rock") {
-    humanScore++;
-    console.log("You win. Paper beats rock.")
-  } else if (humanChoice === "scissors" && computerChoice === "paper") {
-     humanScore++;
-    console.log("You win. Scissors beats paper.")
-  } else if (humanChoice === "rock" && computerChoice === "paper") {
-    computerScore++;
-    console.log("You lose. Paper beats Rock.")
-  } else if (humanChoice === "paper" && computerChoice === "scissors") {
-    computerScore++;
-    console.log("You lose. Scissors beats paper.")
-  } else if (humanChoice === "scissors" && computerChoice === "rock") {
-    computerScore++;
-    console.log("You lose. Rock beats scissors.")
+    roundResult = "Tie, no one wins"
+  } else if (
+    (humanChoice === "rock" && computerChoice === "scissors") || 
+    (humanChoice === "paper" && computerChoice === "rock") || 
+    (humanChoice === "scissors" && computerChoice === "paper")
+  ) {
+    humanScore++; 
+    roundResult = `You Win! ${humanChoice} beats ${computerChoice}`;
+  } else {
+    computerScore ++
+    roundResult = `You Lose! ${computerChoice} beats ${humanChoice}`;
   }
+
+  let overallResult = ""
+  if (humanScore === 5 ) {
+    overallResult = "You won!";
+    humanScore = 0;
+    computerScore = 0;
+  } else if (computerScore === 5) {
+    overallResult = "You lost!";
+    humanScore = 0;
+    computerScore = 0;
+  }
+ 
+const result = document.querySelector ("#scoreBoard");
+const resultDetail = document.createElement ("p")   
+resultDetail.textContent = `
+Human Choice: ${humanChoice}, Computer Choice: ${computerChoice}, ${roundResult}, 
+Your Score: ${humanScore}, Computer Score: ${computerScore}, 
+${overallResult}
+`
+result.appendChild (resultDetail)
+
 }
 
-playRound(getHumanChoice(),getComputerChoice());
-playRound(getHumanChoice(),getComputerChoice());
-playRound(getHumanChoice(),getComputerChoice());
-playRound(getHumanChoice(),getComputerChoice());
-playRound(getHumanChoice(),getComputerChoice());
-
-if (humanScore > computerScore) {
-  console.log ("You Win")
-} else if (humanScore < computerScore) {
-  console.log ("You Lose")
-} else if (humanScore === computerScore) {
-  console.log ("Tie") 
-}
-}
-
-
-playGame()
