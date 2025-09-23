@@ -71,12 +71,8 @@ function playRound(humanChoice, computerChoice) {
   let overallResult = ""
   if (humanScore === 5 ) {
     overallResult = "You won!";
-    humanScore = 0;
-    computerScore = 0;
   } else if (computerScore === 5) {
     overallResult = "You lost!";
-    humanScore = 0;
-    computerScore = 0;
   }
  
 const result = document.querySelector ("#scoreBoard");
